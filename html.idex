@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Étudiant Plus | Agence de Recrutement Étudiant au Maroc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ================= VARIABLES ================= */
+        :root {
+            --primary: #2563eb;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+            --shadow-3d: 0 20px 40px rgba(0,0,0,0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* ================= BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================= NAVBAR ================= */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ================= HERO SECTION (3D Effect) ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, rgba(37,99,235,0.9), rgba(30,41,59,0.9)), url('https://picsum.photos/1920/1080?random=1') center/cover;
+            color: var(--white);
+            position: relative;
+            perspective: 1000px; /* Pour l'effet 3D */
+        }
+
+        .hero-content {
+            max-width: 900px;
+            transform: translateZ(50px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) translateZ(50px); }
+            50% { transform: translateY(-20px) translateZ(50px); }
+            100% { transform: translateY(0px) translateZ(50px); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-shadow: 1px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--dark);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(245, 158, 11, 0.5);
+        }
+
+        /* ================= SECTIONS GLOBALES ================= */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--dark);
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* ================= A PROPOS ================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-3d);
+            transition: var(--transition);
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+
+        .about-img:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* ================= OFFRES (Cartes 3D) ================= */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            perspective: 1000px;
+        }
+
+        .offer-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: var(--shadow-3d);
+        }
+
+        .offer-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .offer-card:hover .offer-img {
+            transform: scale(1.1);
+        }
+
+        .offer-content {
+            padding: 25px;
+            position: relative;
+            background: var(--white);
+            z-index: 2;
+        }
+
+        .offer-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .offer-title {
+            font-size: 1.4rem;
+            margin: 10px 0;
+            color: var(--dark);
+        }
+
+        .offer-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .offer-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* ================= AVIS CLIENTS ================= */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-3d);
+        }
+
+        .stars {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .client-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .client-info h4 {
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        /* ================= CONTACT & FOOTER ================= */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 80px 5% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Couleurs spécifiques pour hover des réseaux */
+        .social-links a.fb:hover { background: #1877F2; box-shadow: 0 0 15px #1877F2; }
+        .social-links a.ig:hover { background: #E4405F; box-shadow: 0 0 15px #E4405F; }
+        .social-links a.in:hover { background: #0A66C2; box-shadow: 0 0 15px #0A66C2; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            Job Étudiant <span>Plus</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#a-propos">À propos</a></li>
+            <li><a href="#offres">Nos Offres</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>Propulsez votre avenir avec <br><span>Job Étudiant Plus</span></h1>
+            <p>"Job Étudiant Plus est une agence de recrutement étudiant au Maroc spécialisée dans les emplois à temps partiel, jobs weekend et travail saisonnier. Nous facilitons la mise en relation entre étudiants et entreprises pour des opportunités flexibles adaptées aux horaires universitaires."</p>
+            <a href="#offres" class="btn btn-primary">Voir les offres disponibles</a>
+        </div>
+    </header>
+
+    <section id="a-propos">
+        <h2 class="section-title">À Propos de Nous</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>Notre activité principale est d'offrir des emplois rémunérés en <strong>Dirham (MAD)</strong> aux étudiants à travers tout le Maroc. Nous comprenons les défis de la vie universitaire et l'importance d'acquérir une expérience professionnelle tout en finançant ses études.</p>
+                <p>Que vous cherchiez un emploi pour le week-end, une mission saisonnière pendant les vacances, ou un travail à temps partiel compatible avec votre emploi du temps, notre agence s'engage à vous trouver l'opportunité idéale grâce à un processus de sélection transparent et rapide.</p>
+            </div>
+            <div>
+                <img src="https://picsum.photos/800/600?random=2" alt="Étudiants au travail" class="about-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="offres">
+        <h2 class="section-title">Nos Offres du Moment</h2>
+        <div class="offers-grid">
+            
+            <div class="offer-card">
+                <div style="overflow: hidden;">
+                    <img src="https://picsum.photos/400/300?random=3" alt="Job Serveur" class="offer-img">
+                </div>
+                <div class="offer-content">
+                    <span class="offer-category">Restauration</span>
+                    <h3 class="offer-title">Serveur / Serveuse</h3>
+                    <p class="offer-desc">Mission pour les week-ends dans un café dynamique au centre-ville. Horaires flexibles.</p>
+                    <div class="offer-price">
+                        <span class="price-tag">200 DH <small>/ jour</small></span>
+                        <a href="#contact" style="color:var(--primary); font-weight:bold;">Postuler <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div style="overflow: hidden;">
+                    <img src="https://picsum.photos/400/300?random=4" alt="Animation Commerciale" class="offer-img">
+                </div>
+                <div class="offer-content">
+                    <span class="offer-category">Vente / Marketing</span>
+                    <h3 class="offer-title">Animateur Commercial</h3>
+                    <p class="offer-desc">Promouvoir des produits dans les grandes surfaces. Formation assurée.</p>
+                    <div class="offer-price">
+                        <span class="price-tag">150 DH <small>/ demi-journée</small></span>
+                        <a href="#contact" style="color:var(--primary); font-weight:bold;">Postuler <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div style="overflow: hidden;">
+                    <img src="https://picsum.photos/400/300?random=5" alt="Centre d'appel" class="offer-img">
+                </div>
+                <div class="offer-content">
+                    <span class="offer-category">Service Client</span>
+                    <h3 class="offer-title">Agent Centre d'Appel</h3>
+                    <p class="offer-desc">Poste à temps partiel (soirée). Parfaite maîtrise du français exigée.</p>
+                    <div class="offer-price">
+                        <span class="price-tag">3000 DH <small>/ mois</small></span>
+                        <a href="#contact" style="color:var(--primary); font-weight:bold;">Postuler <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div style="overflow: hidden;">
+                    <img src="https://picsum.photos/400/300?random=6" alt="Soutien Scolaire" class="offer-img">
+                </div>
+                <div class="offer-content">
+                    <span class="offer-category">Éducation</span>
+                    <h3 class="offer-title">Professeur de Soutien</h3>
+                    <p class="offer-desc">Donner des cours de soutien en Maths et Physique pour des collégiens.</p>
+                    <div class="offer-price">
+                        <span class="price-tag">100 DH <small>/ heure</small></span>
+                        <a href="#contact" style="color:var(--primary); font-weight:bold;">Postuler <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div style="overflow: hidden;">
+                    <img src="https://picsum.photos/400/300?random=7" alt="Événementiel" class="offer-img">
+                </div>
+                <div class="offer-content">
+                    <span class="offer-category">Événementiel</span>
+                    <h3 class="offer-title">Assistant(e) Événementiel</h3>
+                    <p class="offer-desc">Accueil et orientation lors de conférences et salons professionnels.</p>
+                    <div class="offer-price">
+                        <span class="price-tag">250 DH <small>/ jour</small></span>
+                        <a href="#contact" style="color:var(--primary); font-weight:bold;">Postuler <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div style="overflow: hidden;">
+                    <img src="https://picsum.photos/400/300?random=8" alt="Street Marketing" class="offer-img">
+                </div>
+                <div class="offer-content">
+                    <span class="offer-category">Street Marketing</span>
+                    <h3 class="offer-title">Distributeur de Flyers</h3>
+                    <p class="offer-desc">Distribution de prospectus dans des zones stratégiques étudiantes.</p>
+                    <div class="offer-price">
+                        <span class="price-tag">120 DH <small>/ jour</small></span>
+                        <a href="#contact" style="color:var(--primary); font-weight:bold;">Postuler <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="avis" style="background-color: var(--white);">
+        <h2 class="section-title">Avis de nos Étudiants</h2>
+        <div class="reviews-grid">
+            
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Grâce à Job Étudiant Plus, j'ai trouvé un travail le week-end qui ne dérange pas mes études. Le processus est très rapide et les offres sont sérieuses."</p>
+                <div class="client-info">
+                    <img src="https://picsum.photos/100/100?random=9" alt="Ayoub">
+                    <div>
+                        <h4>Ayoub B.</h4>
+                        <small>Étudiant en Ingénierie</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">"Excellente agence ! J'ai pu travailler pendant mes vacances d'été comme animatrice commerciale. Le salaire en dirham est toujours payé à temps."</p>
+                <div class="client-info">
+                    <img src="https://picsum.photos/100/100?random=10" alt="Salma">
+                    <div>
+                        <h4>Salma M.</h4>
+                        <small>Étudiante en Droit</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"L'interface est super, on trouve directement le salaire et les horaires. J'ai trouvé un job de centre d'appel à mi-temps parfait pour moi."</p>
+                <div class="client-info">
+                    <img src="https://picsum.photos/100/100?random=11" alt="Youssef">
+                    <div>
+                        <h4>Youssef T.</h4>
+                        <small>Étudiant en Économie</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-about">
+                <a href="#" class="footer-logo"><i class="fas fa-graduation-cap"></i> Job Étudiant <span>Plus</span></a>
+                <p style="color: #94a3b8; line-height: 1.6; margin-top: 15px;">
+                    L'agence de référence au Maroc pour trouver des emplois à temps partiel et des jobs saisonniers.
+                </p>
+            </div>
+
+            <div class="footer-contact">
+                <h3 style="margin-bottom: 20px; font-size: 1.5rem;">Contactez-nous</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-globe"></i> www.jobetudiantplus.ma</li>
+                    <li><i class="fas fa-phone-alt"></i> +212 5 XX XX XX XX</li>
+                    <li><i class="fas fa-envelope"></i> contact@jobetudiantplus.ma</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 15 Avenue Hassan II, Rabat, Maroc</li>
+                </ul>
+            </div>
+
+            <div class="footer-socials">
+                <h3 style="margin-bottom: 20px; font-size: 1.5rem;">Suivez-nous</h3>
+                <p style="color: #94a3b8; margin-bottom: 15px;">Rejoignez notre communauté pour ne rater aucune offre !</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" class="fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" target="_blank" class="ig"><i class="fab fa-instagram"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="in"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Job Étudiant Plus. Tous droits réservés. Créé pour les étudiants marocains.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Changement de la navbar au scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = '0 4px 6px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
